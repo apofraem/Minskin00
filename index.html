@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>APOFRAEM SKIN STORE</title>
+<style>
+:root{--bg:#101820;--panel:#182630;--panel2:#203440;--line:#304653;--text:#edf7f7;--muted:#9bb0b8;--a:#43d9b0;--b:#60a5fa;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#173b43 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#101820ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px max(4%,calc((100% - 1200px)/2));gap:15px}
+.brand{font-weight:950;font-size:21px;letter-spacing:1px;color:var(--a)}.brand span{color:white}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button,.ghost{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 12px;border-radius:10px}nav button.active,nav button:hover,.ghost:hover{color:var(--text);background:var(--panel2);border-color:var(--line)}
+.btn{background:linear-gradient(120deg,var(--a),#36a9c8);color:#071a1a;border:0;border-radius:10px;padding:11px 16px;font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.outline{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 13px}
+main{max-width:1200px;margin:auto;padding:28px 4% 70px}.view{display:none}.view.active{display:block;animation:show .25s}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{border:1px solid var(--line);border-radius:24px;padding:clamp(25px,5vw,58px);background:linear-gradient(100deg,#101820 10%,#101820d9 58%,#10182066),radial-gradient(circle at 80% 45%,#238c7c,transparent 36%),linear-gradient(135deg,#244c60,#15242d);min-height:300px;display:flex;align-items:center}
+.hero-copy{max-width:650px}.eyebrow{color:var(--a);font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.04;margin:13px 0}.hero h1 span{color:var(--a)}p{color:var(--muted);line-height:1.65}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.section{margin-top:34px}.section h2{margin:0 0 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.field{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;min-width:0}.tools .field{flex:1;min-width:170px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#4b9d91}.preview{height:180px;background:linear-gradient(135deg,#243e4d,#14252d);display:grid;place-items:center;position:relative;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;padding:14px}.pixel{width:74px;height:115px;position:relative;image-rendering:pixelated;filter:drop-shadow(10px 10px 0 #07101688)}.pixel:before{content:"";position:absolute;left:20px;top:0;width:36px;height:36px;background:#d6a17e;box-shadow:0 0 0 5px #533d37,0 42px 0 5px #268d80,0 85px 0 3px #263e71,-19px 42px 0 0 #d6a17e,36px 42px 0 0 #d6a17e,-12px 88px 0 0 #263e71,29px 88px 0 0 #263e71}.pill{position:absolute;top:10px;left:10px;background:#071a1ad9;color:var(--a);padding:5px 8px;border-radius:7px;font-size:11px;font-weight:800}.card-body{padding:14px}.card h3{margin:0 0 5px;font-size:16px}.muted{color:var(--muted);font-size:13px}.price{font-weight:900;color:var(--a);font-size:17px}.card-actions{display:flex;gap:7px;margin-top:12px}.card-actions button{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0}.empty{text-align:center;padding:40px 15px;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{display:block;color:var(--muted);font-size:13px}.formgrid input,.formgrid select{width:100%;margin-top:6px}.wide{grid-column:1/-1}
+.item{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.mini{width:55px;height:55px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--a);font-weight:900;flex-shrink:0}.item-info{flex:1;min-width:0}.item-info strong{display:block}.item-info small{color:var(--muted)}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px;color:var(--muted);font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d5fff3;color:#09231d;padding:12px 18px;border-radius:10px;z-index:30;display:none;box-shadow:0 8px 30px #0007}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.notice{border-left:3px solid var(--a);padding:10px 13px;background:#43d9b010;color:var(--muted);font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}}
+@media(max-width:560px){header{flex-wrap:wrap;padding:12px 4%}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:12px;padding:8px 7px}.header-right{margin-left:auto}.grid{gap:10px}.preview{height:145px}.card-body{padding:10px}.card h3{font-size:14px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{min-height:280px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">APO<span>FRAEM</span> <small style="font-size:10px;color:#9bb0b8">SKIN STORE</small></div>
+  <nav>
+    <button class="active" data-view="home">Beranda</button>
+    <button data-view="shop">Katalog</button>
+    <button data-view="orders">Pesanan</button>
+    <button data-view="admin">Admin</button>
+  </nav>
+  <div class="header-right"><button class="outline" onclick="showView('cart')">🛒 <span id="cartCount">0</span></button></div>
+</header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero"><div class="hero-copy">
+    <div class="eyebrow">MINECRAFT CHARACTER MARKET</div>
+    <h1>Temukan skin.<br><span>Tunjukkan gayamu.</span></h1>
+    <p>Jelajahi koleksi skin Minecraft untuk petualanganmu. Pilih karakter favorit, masukkan ke keranjang, lalu unduh file PNG setelah checkout demo.</p>
+    <button class="btn" onclick="showView('shop')">Jelajahi Skin →</button>
+  </div></div>
+  <div class="section row"><h2>Skin pilihan</h2><button class="ghost" onclick="showView('shop')">Lihat katalog →</button></div>
+  <div id="featured" class="grid"></div>
+  <div class="panel section"><h2>Selamat datang di APOFRAEM</h2><p>Toko digital skin Minecraft. Gunakan menu Admin untuk menambahkan produk milikmu sendiri beserta file PNG-nya.</p></div>
+</section>
+
+<section id="shop" class="view">
+  <div class="row"><div><div class="eyebrow">KOLEKSI KARAKTER</div><h1>Katalog Skin</h1><p>Pilih skin untuk melihat detail dan memasukkannya ke keranjang.</p></div></div>
+  <div class="tools">
+    <input id="search" class="field" placeholder="Cari nama skin..." oninput="renderShop()">
+    <select id="category" class="field" onchange="renderShop()"><option value="">Semua kategori</option><option>Anime</option><option>Fantasy</option><option>Hewan</option><option>Military</option><option>Casual</option><option>Lainnya</option></select>
+    <select id="sort" class="field" onchange="renderShop()"><option value="new">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
+  </div>
+  <div id="shopGrid" class="grid"></div>
+</section>
+
+<section id="cart" class="view">
+  <h1>Keranjang Belanja</h1><div class="columns">
+    <div class="panel"><div id="cartItems"></div></div>
+    <div class="panel"><h2>Ringkasan</h2><div class="row"><span>Jumlah item</span><strong id="cartQty">0</strong></div><hr style="border-color:var(--line)"><div class="row"><span>Total demo</span><strong class="price" id="cartTotal">Rp0</strong></div><br><button class="btn" style="width:100%" onclick="checkout()">Checkout demo</button><p class="muted">Tidak ada pembayaran sungguhan. Ini hanya simulasi toko lokal.</p></div>
+  </div>
+</section>
+
+<section id="orders" class="view">
+  <h1>Pesanan Saya</h1><p>Riwayat transaksi simulasi pada perangkat ini.</p><div id="orderList"></div>
+</section>
+
+<section id="admin" class="view">
+  <div class="eyebrow">STORE MANAGEMENT</div><h1>Dashboard Admin</h1>
+  <div class="notice">Mode demo: dashboard ini tidak memiliki sistem akun atau keamanan server. Jangan unggah data pribadi. Produk tersimpan di browser ini saja.</div>
+  <div class="columns section">
+    <div class="panel"><h2>Tambah produk skin</h2>
+      <form id="productForm">
+        <div class="formgrid">
+          <label>Nama skin<input class="field" name="name" required maxlength="45" placeholder="Contoh: Ninja Emerald"></label>
+          <label>Harga (Rp)<input class="field" name="price" type="number" min="0" max="100000000" required placeholder="5000"></label>
+          <label>Kategori<select class="field" name="category"><option>Anime</option><option>Fantasy</option><option>Hewan</option><option>Military</option><option>Casual</option><option>Lainnya</option></select></label>
+          <label>Model<select class="field" name="model"><option value="classic">Classic / Steve</option><option value="slim">Slim / Alex</option></select></label>
+          <label class="wide">Deskripsi<input class="field" name="desc" maxlength="120" placeholder="Deskripsi singkat skin"></label>
+          <label class="wide">File skin PNG<input class="field" name="file" type="file" accept="image/png" required></label>
+        </div><br><button class="btn" type="submit">+ Tambahkan ke toko</button>
+      </form>
+      <p class="muted">Gunakan file skin PNG valid berukuran 64×64, 64×32, atau 128×128 piksel.</p>
+    </div>
+    <div class="panel"><h2>Statistik toko</h2><div class="row"><span>Produk aktif</span><strong id="adminProducts">0</strong></div><hr style="border-color:var(--line)"><div class="row"><span>Pesanan demo</span><strong id="adminOrders">0</strong></div><hr style="border-color:var(--line)"><div class="row"><span>Favorit</span><strong id="adminFavs">0</strong></div><br><button class="outline" onclick="exportData()">Ekspor data produk</button></div>
+  </div>
+  <div class="panel"><h2>Kelola produk</h2><div id="adminList"></div></div>
+</section>
+</main>
+<footer>© 2026 APOFRAEM SKIN STORE · Fan-made store concept, not affiliated with Mojang or Microsoft.</footer>
+<div id="toast"></div>
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()"><div class="modalbox"><div class="row"><h2 id="detailName">Detail Skin</h2><button class="ghost" onclick="closeDetail()">✕</button></div><div id="detailBody"></div></div></div>
+
+<script>
+const KEY="apofraem_skin_store_v1";
+const starter=[
+{id:"demo1",name:"Emerald Adventurer",category:"Fantasy",price:5000,desc:"Contoh produk. Tambahkan PNG milikmu melalui Admin untuk mengaktifkan unduhan.",model:"classic",image:"",file:"",demo:true},
+{id:"demo2",name:"Midnight Hero",category:"Anime",price:7000,desc:"Contoh produk skin bergaya gelap.",model:"slim",image:"",file:"",demo:true},
+{id:"demo3",name:"Forest Explorer",category:"Casual",price:4000,desc:"Contoh produk skin petualang.",model:"classic",image:"",file:"",demo:true},
+{id:"demo4",name:"Pixel Fox",category:"Hewan",price:6000,desc:"Contoh produk skin hewan.",model:"slim",image:"",file:"",demo:true}
+];
+let data=load("products",starter),cart=load("cart",[]),orders=load("orders",[]),favs=load("favs",[]);
+function load(k,fallback){try{let v=JSON.parse(localStorage.getItem(KEY+"_"+k));return v??fallback}catch{return fallback}}
+function save(k,v){try{localStorage.setItem(KEY+"_"+k,JSON.stringify(v))}catch(e){toast("Penyimpanan penuh. Kurangi ukuran/jumlah file PNG.");}}
+function money(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display="none",2600)}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="cart")renderCart();if(id==="orders")renderOrders();if(id==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function art(p){return p.image?`<img src="${p.image}" alt="Preview ${esc(p.name)}">`:`<div class="pixel" aria-label="Preview ilustrasi"></div>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(p){return `<article class="card"><div class="preview">${art(p)}<span class="pill">${esc(p.category)}</span></div><div class="card-body"><h3>${esc(p.name)}</h3><div class="muted">${p.model==="slim"?"Slim / Alex":"Classic / Steve"} · PNG</div><div class="row" style="margin-top:10px"><span class="price">${money(p.price)}</span><button class="ghost" aria-label="Favorit" onclick="toggleFav('${p.id}')">${favs.includes(p.id)?"♥":"♡"}</button></div><div class="card-actions"><button class="outline" onclick="detail('${p.id}')">Detail</button><button class="btn" onclick="addCart('${p.id}')">+ Keranjang</button></div></div></article>`}
+function renderFeatured(){document.getElementById("featured").innerHTML=data.slice(0,4).map(card).join("")}
+function renderShop(){let q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value,sort=document.getElementById("sort").value;let list=data.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("shopGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty" style="grid-column:1/-1">Produk tidak ditemukan.</div>`}
+function detail(id){let p=data.find(x=>x.id===id);if(!p)return;document.getElementById("detailName").textContent=p.name;document.getElementById("detailBody").innerHTML=`<div class="preview" style="border-radius:12px;margin:12px 0">${art(p)}</div><p>${esc(p.desc)}</p><p class="muted">Kategori: ${esc(p.category)} · Model: ${p.model==="slim"?"Slim / Alex":"Classic / Steve"}</p><h2 class="price">${money(p.price)}</h2><button class="btn" onclick="addCart('${p.id}');closeDetail()">Masukkan keranjang</button>`;document.getElementById("detailModal").classList.add("show")}
+function closeDetail(){document.getElementById("detailModal").classList.remove("show")}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save("favs",favs);refresh();toast("Favorit diperbarui")}
+function addCart(id){if(!cart.includes(id))cart.push(id);save("cart",cart);refresh();toast("Ditambahkan ke keranjang")}
+function removeCart(id){cart=cart.filter(x=>x!==id);save("cart",cart);renderCart();refresh()}
+function renderCart(){let items=cart.map(id=>data.find(p=>p.id===id)).filter(Boolean);document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`<div class="item"><div class="mini">PNG</div><div class="item-info"><strong>${esc(p.name)}</strong><small>${money(p.price)}</small></div><button class="outline" onclick="removeCart('${p.id}')">Hapus</button></div>`).join(""):`<div class="empty">Keranjang masih kosong.</div>`;document.getElementById("cartQty").textContent=items.length;document.getElementById("cartTotal").textContent=money(items.reduce((s,p)=>s+p.price,0))}
+function checkout(){let items=cart.map(id=>data.find(p=>p.id===id)).filter(Boolean);if(!items.length){toast("Keranjang masih kosong");return}let order={id:"APO-"+Date.now().toString().slice(-8),date:new Date().toLocaleString("id-ID"),items:items.map(p=>p.id),total:items.reduce((s,p)=>s+p.price,0)};orders.unshift(order);cart=[];save("orders",orders);save("cart",cart);renderCart();refresh();toast("Pesanan demo dibuat!");showView("orders")}
+function renderOrders(){document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>`<div class="panel"><div class="row"><strong>${o.id}</strong><span class="price">${money(o.total)}</span></div><p class="muted">${esc(o.date)} · ${o.items.length} produk</p>${o.items.map(id=>{let p=data.find(x=>x.id===id);return p?`<div class="item"><div class="mini">PNG</div><div class="item-info"><strong>${esc(p.name)}</strong><small>${p.file?"File tersedia":"File PNG belum diunggah admin"}</small></div><button class="btn" ${p.file?"":"disabled"} onclick="downloadSkin('${p.id}')">Unduh PNG</button></div>`:""}).join("")}</div>`).join(""):`<div class="empty">Belum ada pesanan. Produk yang sudah di-checkout akan muncul di sini.</div>`}
+function downloadSkin(id){let p=data.find(x=>x.id===id);if(!p||!p.file){toast("File skin belum tersedia");return}let a=document.createElement("a");a.href=p.file;a.download=p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";a.click()}
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();let f=e.target.file.files[0];if(!f||f.type!=="image/png"){toast("Pilih file PNG");return}if(f.size>1500000){toast("Ukuran file maksimal 1,5 MB");return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{if(![[64,64],[64,32],[128,128]].some(([w,h])=>img.width===w&&img.height===h)){toast("Ukuran PNG harus 64×64, 64×32, atau 128×128");return}let fd=new FormData(e.target);let p={id:"skin"+Date.now(),name:fd.get("name").trim(),price:Number(fd.get("price")),category:fd.get("category"),model:fd.get("model"),desc:fd.get("desc").trim()||"Skin Minecraft custom.",image:reader.result,file:reader.result,demo:false};data.unshift(p);save("products",data);e.target.reset();refresh();renderAdmin();toast("Produk berhasil ditambahkan")};img.onerror=()=>toast("File PNG tidak dapat dibaca");img.src=reader.result};reader.readAsDataURL(f)});
+function deleteProduct(id){if(!confirm("Hapus produk ini?"))return;data=data.filter(p=>p.id!==id);cart=cart.filter(x=>x!==id);save("products",data);save("cart",cart);refresh();renderAdmin()}
+function renderAdmin(){document.getElementById("adminProducts").textContent=data.length;document.getElementById("adminOrders").textContent=orders.length;document.getElementById("adminFavs").textContent=favs.length;document.getElementById("adminList").innerHTML=data.map(p=>`<div class="item"><div class="mini">PNG</div><div class="item-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${p.file?"PNG siap unduh":"Belum ada file skin"}</small></div><button class="outline" onclick="deleteProduct('${p.id}')">Hapus</button></div>`).join("")||"Belum ada produk."}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="apofraem-products.json";a.click();URL.revokeObjectURL(url)}
+function refresh(){document.getElementById("cartCount").textContent=cart.length;renderFeatured();renderShop();renderAdmin();renderOrders()}
+refresh();
+</script>
+</body>
+</html>
